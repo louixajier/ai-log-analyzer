@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Security Analyzer</title>
+<style>
+body{font-family:Arial;background:#0d1117;color:white;padding:20px}
+textarea{width:100%;height:140px;padding:10px;font-size:16px}
+button{background:#238636;color:white;border:0;padding:14px 20px;font-size:18px;width:100%;margin-top:10px}
+#result{background:#161b22;padding:15px;margin-top:15px;border-radius:8px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Android Security Analyzer</h1>
+<p>By louixajier - Day 13 of 90</p>
+<p>Paste a suspicious SMS, WhatsApp message, or Android warning here:</p>
+<textarea id="input" placeholder="Example: Send me your OTP code to verify your M-Pesa account"></textarea>
+<button onclick="analyze()">Analyze</button>
+<div id="result">Result will appear here</div>
+<script>
+function analyze(){
+let t=document.getElementById('input').value.toLowerCase();
+let r='';
+if(t.includes('otp')||t.includes('verification code')||t.includes('mpesa pin')||t.includes('m-pesa pin')){
+r='DANGEROUS: Phishing!\n\nSomeone is asking for your OTP or PIN. Never share it. Banks and M-Pesa will never ask for it. Block and delete.';
+}
+else if(t.includes('accessibility')){
+r='DANGEROUS: Accessibility Permission!\n\nThis lets an app read your screen and tap for you. Only turn it on for apps you fully trust.';
+}
+else if(t.includes('device admin')){
+r='DANGEROUS: Device Admin!\n\nThis app can lock your phone and stop you deleting it. Check Settings > Security > Device admin apps.';
+}
+else if(t.includes('.apk')||t.includes('install this app')||t.includes('download app from link')){
+r='SUSPICIOUS: APK from outside Play Store!\n\nThis is how many Android phones get hacked in Kenya. Only install from Google Play Store.';
+}
+else if(t.includes('unknown device')||t.includes('new sign-in')||t.includes('someone logged in')){
+r='SUSPICIOUS: Unknown Login!\n\nChange your Google password now, turn on 2-Step Verification, and sign out other devices.';
+}
+else if(t.includes('you have won')||t.includes('free money')||t.includes('click this link')){
+r='SUSPICIOUS: Too good to be true!\n\nThis looks like a scam link. Do not click. Check the sender number carefully.';
+}
+else{
+r='No known danger found.\n\nBut still be careful: check who sent it, do not click strange links, and never share OTP or PIN.';
+}
+document.getElementById('result').innerText=r;
+}
+</script>
+</body>
+</html>
